@@ -24,6 +24,30 @@
           "value": "该题检验相对反 Sidorenko 定向树的弧数同余限制是否也适用于所有连通定向图。"
         }
       },
+      "review": {
+        "boundary_cases": "A host may be disconnected or empty. The congruence forces a witness to have at least one arc. The adjacency-preserving map subtypes include noninjective maps whenever they preserve adjacency.",
+        "correspondence": {
+          "conclusion": "The existential proposition is the affirmative answer to Question 5.3, with the directed count bounded above by the undirected count times the power of one half prescribed by Definition 1.2.",
+          "correspondence": "Finite witness graphs can be relabelled by Fin n. Forgetting an arc’s direction bijects arcs with underlying edges, so the README’s 2 raised to minus the arc count agrees with the Lean exponent based on underlying edges.",
+          "definitions": "The Lean uses asymmetric adjacency for oriented graphs, inclusive simple adjacency for the underlying graphs, and cardinalities of the adjacency-preserving vertex map subtypes for the homomorphism counts.",
+          "hypotheses": "The witness is finite, oriented, connected after forgetting directions, and has arc count three modulo four. The comparison ranges over every finite oriented host.",
+          "reviewer": "site-review-q6fnFrxMbNjsW6oskmPVH5n8F8ZgUJUrzZJYmWBvhMI",
+          "scope": "Question 5.3 has a single existence claim. Problem 5.1 on page 24 and Problem 5.2 on page 25 ask distinct classification questions. The general weakly norming and tournament tree problems mentioned in the paper also have independent scopes.",
+          "source_statement": "Question 5.3 in §5 on printed page 25 asks whether some connected relatively anti-Sidorenko oriented graph has an arc count congruent to 3 modulo 4. Page 1 defines the graph and map classes, and Definition 1.2 on page 2 specifies the relative bound."
+        },
+        "dependencies": "The textual review uses arXiv:2611.23222v1 on printed pages 1, 2 and 25, the frozen README and Target at the requested source revision, and Mathlib’s directed and simple-graph primitives.",
+        "domains": "The witness carrier Fin n and the arbitrary host carrier V with Finite V represent the finite graph domains. The homomorphism counts are natural numbers and the inequality is stated over the rationals.",
+        "evidence": {
+          "audit_sha256": "71b3f896a46b0b40b2b40f1cc814cfebc0434da35847a58b1c0954998b4acf8e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "553053ce07a560e7263eed72c2907bdf9ee8e9fc92aaee59c452040be5267b45"
+        },
+        "nonvacuity": "The fixed theorem gives a witness on 13 vertices with 19 arcs. Taking the witness itself as an oriented host admits the identity map in both counts.",
+        "preparer": "site-publication-26b777b209afdf51e0ce4947caf2c000baf277b8",
+        "reviewer": "site-review-q6fnFrxMbNjsW6oskmPVH5n8F8ZgUJUrzZJYmWBvhMI",
+        "source_sha256": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed",
+        "target_digest": "d46c245753562369451bed38f22e3f3ba7638771d0a00d8dba248d10ac253c19"
+      },
       "source": {
         "authors": [
           "Veronica Bitonti",
@@ -37,7 +61,7 @@
         "revision": "26b777b209afdf51e0ce4947caf2c000baf277b8",
         "sha256": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d46c245753562369451bed38f22e3f3ba7638771d0a00d8dba248d10ac253c19"
     }
   }
