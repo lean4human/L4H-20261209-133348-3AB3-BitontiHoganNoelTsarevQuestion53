@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite oriented graph \\(D\\) with \\(U(D)\\) connected and \\(a(D)\\equiv 3\\pmod 4\\)",
+      "id": "finite-connected-witness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (D : Digraph (Fin n)),\n    BitontiHoganNoelTsarevQuestion53.Oriented D ∧\n    D.toSimpleGraphInclusive.Connected ∧\n    BitontiHoganNoelTsarevQuestion53.arcCount D % 4 = 3 ∧\n    BitontiHoganNoelTsarevQuestion53.RelativelyAntiSidorenko D",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An oriented graph has no loops and at most one arc per unordered pair of distinct vertices.",
+      "id": "orientation",
+      "lean_fragment": "def BitontiHoganNoelTsarevQuestion53.Oriented {V : Type*} (G : Digraph V) : Prop :=\n  ∀ u v, G.Adj u v → ¬ G.Adj v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each arc of \\(D\\) gives one edge of \\(U(D)\\), so \\(a(D)=|E(U(D))|\\).",
+      "id": "arc-and-edge-count",
+      "lean_fragment": "noncomputable def BitontiHoganNoelTsarevQuestion53.arcCount {V : Type*}\n    (G : Digraph V) : ℕ :=\n  Nat.card {p : V × V // G.Adj p.1 p.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The homomorphism counts include all vertex maps preserving arcs in the directed case and edges in the undirected case, including noninjective maps.",
+      "id": "homomorphism-counts",
+      "lean_fragment": "noncomputable def BitontiHoganNoelTsarevQuestion53.directedHomCount {V W : Type*}\n    (D : Digraph V) (G : Digraph W) : ℕ :=\n  Nat.card {f : V → W // ∀ u v, D.Adj u v → G.Adj (f u) (f v)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite oriented graph \\(G\\),\n\\[\n\\operatorname{hom}(D,G)\\le 2^{-a(D)}\\operatorname{hom}\\bigl(U(D),U(G)\\bigr)?\n\\]",
+      "id": "relative-anti-sidorenko-bound",
+      "lean_fragment": "def BitontiHoganNoelTsarevQuestion53.RelativelyAntiSidorenko {n : ℕ}\n    (D : Digraph (Fin n)) : Prop :=\n  ∀ (V : Type*) [Finite V] (G : Digraph V),\n    BitontiHoganNoelTsarevQuestion53.Oriented G →\n    (BitontiHoganNoelTsarevQuestion53.directedHomCount D G : ℚ) ≤\n      (1 / 2 : ℚ) ^ Nat.card D.toSimpleGraphInclusive.edgeSet *\n        (Nat.card {f : Fin n → V // ∀ u v, D.toSimpleGraphInclusive.Adj u v →\n          G.toSimpleGraphInclusive.Adj (f u) (f v)} : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26b777b209afdf51e0ce4947caf2c000baf277b8",
+  "reading": {
+    "en": {
+      "contribution": "The target states the finite-witness existence question with its full quantifier over arbitrary finite oriented hosts. It compares the directed homomorphism count to the underlying simple-graph count with the exact factor from Definition 1.2.",
+      "credit": "Veronica Bitonti, Emma Hogan, Jonathan A. Noel and Dmitry Tsarev posed Question 5.3 in arXiv:2611.23222v1. The pinned TrureTuring theorem question_5_3 supplies an affirmative formal answer on 13 vertices with 19 arcs.",
+      "motivation": "The paper gives connected relatively anti-Sidorenko examples in the other residue classes and reports that oriented trees exclude residue three. Question 5.3 asks whether the same restriction extends to all connected oriented graphs.",
+      "statement": "For an oriented graph \\(D\\), write \\(U(D)\\) for its underlying simple graph and \\(a(D)\\) for its number of arcs. Does there exist a finite oriented graph \\(D\\) with \\(U(D)\\) connected and \\(a(D)\\equiv 3\\pmod 4\\) such that for every finite oriented graph \\(G\\),\n\\[\n\\operatorname{hom}(D,G)\\le 2^{-a(D)}\\operatorname{hom}\\bigl(U(D),U(G)\\bigr)?\n\\]",
+      "title": "Can a connected relatively anti-Sidorenko oriented graph have 3 modulo 4 arcs? (Bitonti–Hogan–Noel–Tsarev, Question 5.3)"
+    },
+    "zh": {
+      "contribution": "冻结命题保留了见证图的有限性、底图连通性与弧数同余条件，并按定义 1.2 对每个有限定向宿主比较有向同态数与乘以指定因子的底图同态数。",
+      "credit": "Veronica Bitonti、Emma Hogan、Jonathan A. Noel 与 Dmitry Tsarev 在 arXiv:2611.23222v1 提出问题 5.3。固定版本的 TrureTuring 声明 question_5_3 给出正向形式化解答，见证图有 13 个顶点和 19 条弧。",
+      "motivation": "论文给出了其余弧数同余类的连通相对反 Sidorenko 例子，并报告定向树排除了模 4 余 3 的情形。问题 5.3 询问这一限制是否适用于所有连通定向图。",
+      "statement": "对定向图 \\(D\\)，记 \\(U(D)\\) 为其底层简单图，\\(a(D)\\) 为其弧数。是否存在一个有限定向图 \\(D\\)，使得 \\(U(D)\\) 连通、\\(a(D)\\equiv 3\\pmod 4\\)，且对每个有限定向图 \\(G\\) 都有\n\\[\n\\operatorname{hom}(D,G)\\le 2^{-a(D)}\\operatorname{hom}\\bigl(U(D),U(G)\\bigr)?\n\\]",
+      "title": "是否存在弧数模 4 余 3 的连通相对反 Sidorenko 定向图？（Bitonti–Hogan–Noel–Tsarev，问题 5.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133348-3AB3-BitontiHoganNoelTsarevQuestion53",
+  "review_scope": {
+    "boundary_cases": "A host may be disconnected or empty. The congruence forces a witness to have at least one arc. The adjacency-preserving map subtypes include noninjective maps whenever they preserve adjacency.",
+    "correspondence": {
+      "conclusion": "The existential proposition is the affirmative answer to Question 5.3, with the directed count bounded above by the undirected count times the power of one half prescribed by Definition 1.2.",
+      "correspondence": "Finite witness graphs can be relabelled by Fin n. Forgetting an arc’s direction bijects arcs with underlying edges, so the README’s 2 raised to minus the arc count agrees with the Lean exponent based on underlying edges.",
+      "definitions": "The Lean uses asymmetric adjacency for oriented graphs, inclusive simple adjacency for the underlying graphs, and cardinalities of the adjacency-preserving vertex map subtypes for the homomorphism counts.",
+      "hypotheses": "The witness is finite, oriented, connected after forgetting directions, and has arc count three modulo four. The comparison ranges over every finite oriented host.",
+      "reviewer": "site-review-q6fnFrxMbNjsW6oskmPVH5n8F8ZgUJUrzZJYmWBvhMI",
+      "scope": "Question 5.3 has a single existence claim. Problem 5.1 on page 24 and Problem 5.2 on page 25 ask distinct classification questions. The general weakly norming and tournament tree problems mentioned in the paper also have independent scopes.",
+      "source_statement": "Question 5.3 in §5 on printed page 25 asks whether some connected relatively anti-Sidorenko oriented graph has an arc count congruent to 3 modulo 4. Page 1 defines the graph and map classes, and Definition 1.2 on page 2 specifies the relative bound."
+    },
+    "dependencies": "The textual review uses arXiv:2611.23222v1 on printed pages 1, 2 and 25, the frozen README and Target at the requested source revision, and Mathlib’s directed and simple-graph primitives.",
+    "domains": "The witness carrier Fin n and the arbitrary host carrier V with Finite V represent the finite graph domains. The homomorphism counts are natural numbers and the inequality is stated over the rationals.",
+    "nonvacuity": "The fixed theorem gives a witness on 13 vertices with 19 arcs. Taking the witness itself as an oriented host admits the identity map in both counts.",
+    "preparer": "site-publication-26b777b209afdf51e0ce4947caf2c000baf277b8",
+    "reviewer": "site-review-q6fnFrxMbNjsW6oskmPVH5n8F8ZgUJUrzZJYmWBvhMI",
+    "source_sha256": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed",
+    "target_digest": "d46c245753562369451bed38f22e3f3ba7638771d0a00d8dba248d10ac253c19"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Veronica Bitonti",
+      "Emma Hogan",
+      "Jonathan A. Noel",
+      "Dmitry Tsarev"
+    ],
+    "locator": "arXiv:2611.23222v1, §5, Question 5.3 (printed p. 25), with the oriented graph and homomorphism definitions on p. 1 and Definition 1.2 on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Bitonti, Hogan, Noel and Tsarev pose the question in §5, where they obtain connected examples in the other residue classes from Theorem 1.7. The TrureTuring contributors give an affirmative formal answer in RelativeAntiSidorenkoArcCount.question_5_3, using a pattern with 13 vertices and 19 arcs.",
+    "revision": "26b777b209afdf51e0ce4947caf2c000baf277b8",
+    "sha256": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed"
+  },
+  "source_digest": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed",
+  "sources": {
+    "README.md": {
+      "sha256": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An oriented graph has an asymmetric arc relation. -/\ndef BitontiHoganNoelTsarevQuestion53.Oriented {V : Type*} (G : Digraph V) : Prop :=\n  ∀ u v, G.Adj u v → ¬ G.Adj v u\n\n/-- The arc count counts ordered adjacent pairs. -/\nnoncomputable def BitontiHoganNoelTsarevQuestion53.arcCount {V : Type*}\n    (G : Digraph V) : ℕ :=\n  Nat.card {p : V × V // G.Adj p.1 p.2}\n\n/-- The directed homomorphism count counts arc-preserving vertex maps. -/\nnoncomputable def BitontiHoganNoelTsarevQuestion53.directedHomCount {V W : Type*}\n    (D : Digraph V) (G : Digraph W) : ℕ :=\n  Nat.card {f : V → W // ∀ u v, D.Adj u v → G.Adj (f u) (f v)}\n\n/-- Definition 1.2, with the underlying simple graph edge count as the exponent. -/\ndef BitontiHoganNoelTsarevQuestion53.RelativelyAntiSidorenko {n : ℕ}\n    (D : Digraph (Fin n)) : Prop :=\n  ∀ (V : Type*) [Finite V] (G : Digraph V),\n    BitontiHoganNoelTsarevQuestion53.Oriented G →\n    (BitontiHoganNoelTsarevQuestion53.directedHomCount D G : ℚ) ≤\n      (1 / 2 : ℚ) ^ Nat.card D.toSimpleGraphInclusive.edgeSet *\n        (Nat.card {f : Fin n → V // ∀ u v, D.toSimpleGraphInclusive.Adj u v →\n          G.toSimpleGraphInclusive.Adj (f u) (f v)} : ℚ)\n\n/-- Bitonti, Hogan, Noel and Tsarev, Question 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (D : Digraph (Fin n)),\n    BitontiHoganNoelTsarevQuestion53.Oriented D ∧\n    D.toSimpleGraphInclusive.Connected ∧\n    BitontiHoganNoelTsarevQuestion53.arcCount D % 4 = 3 ∧\n    BitontiHoganNoelTsarevQuestion53.RelativelyAntiSidorenko D\n",
+    "state": "preparing",
+    "target_digest": "d46c245753562369451bed38f22e3f3ba7638771d0a00d8dba248d10ac253c19"
+  },
+  "target_id": "proposition"
+}

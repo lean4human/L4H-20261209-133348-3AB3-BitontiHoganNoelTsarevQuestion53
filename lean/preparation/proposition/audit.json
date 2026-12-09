@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The congruence excludes zero-arc graphs, including the zero-vertex and one-vertex cases. The connectedness test applies to the underlying graph of D.",
+      "clause": "finite-connected-witness",
+      "conclusion": "The proposition asserts an affirmative answer to the existence question, with one D required to satisfy the bound for the entire host domain.",
+      "definitions": "The graph D is represented by its directed adjacency relation. Its underlying simple graph is toSimpleGraphInclusive, so Connected expresses reachability in the undirected graph.",
+      "dependencies": "Question 5.3 on printed page 25 fixes the existence claim. Definition 1.2 on page 2 supplies the meaning of the RelativelyAntiSidorenko conjunct.",
+      "hypotheses": "The witness must satisfy orientation, connectedness of the underlying graph, and arcCount D % 4 = 3 together with the relative inequality.",
+      "nonvacuity": "The pinned theorem supplies an oriented witness on 13 vertices with connected underlying graph and 19 arcs, so the residue condition is realized by 19 % 4 = 3.",
+      "quantifiers": "Question 5.3 asks for at least one finite oriented graph. The existential binders choose an order n and one graph D on Fin n before the universal host quantifier in the final conjunct.",
+      "scope_and_credit": "Bitonti, Hogan, Noel and Tsarev pose Question 5.3. A single witness of any finite order answers it. The paper puts the classification of relatively anti-Sidorenko oriented trees in Problem 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The orientation predicate holds for an arc-free relation, including on an empty carrier. Additional witness conditions govern D and every finite oriented host stays in scope.",
+      "clause": "orientation",
+      "conclusion": "The adjacency relation determines an oriented graph as on printed page 1. Its underlying simple graph keeps precisely those unordered pairs that support an arc.",
+      "definitions": "Putting u = v in G.Adj u v → ¬ G.Adj v u rules out loops. For distinct u and v the same implication excludes the simultaneous presence of the two opposite arcs.",
+      "dependencies": "The paper defines oriented graphs on printed page 1. The frozen predicate Oriented and Mathlib’s toSimpleGraphInclusive represent the directed and underlying adjacency.",
+      "hypotheses": "The target asserts the orientation predicate on D and assumes it on G before comparing the counts. These match the two uses of oriented graphs in the paper.",
+      "nonvacuity": "The input predicate permits a two-vertex graph with one arc and the fixed 13-vertex witness. Orientation is thus a restriction on arcs with admissible instances.",
+      "quantifiers": "Asymmetry quantifies over every ordered vertex pair, including equal vertices, in both the witness D and each host G considered in the inequality.",
+      "scope_and_credit": "The definition is used for the paper’s original question and arbitrary oriented hosts. The specific oriented witness belongs to the pinned TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bijection also applies to isolated vertices and empty edge sets. Isolated vertices add neither arcs nor underlying edges.",
+      "clause": "arc-and-edge-count",
+      "conclusion": "The arc count for the residue and the underlying edge count e(U(D)) in the exponent agree by the arc-to-edge bijection.",
+      "definitions": "An arc is an ordered adjacent pair. Sending it to its unordered pair is surjective by inclusive adjacency and injective because asymmetry excludes the opposite direction.",
+      "dependencies": "The graph definition on page 1, exponent in Definition 1.2, and frozen arcCount and toSimpleGraphInclusive.edgeSet together determine the two cardinalities.",
+      "hypotheses": "Forgetting direction preserves cardinality because the witness is loopless and every pair of vertices supports at most one arc.",
+      "nonvacuity": "The fixed witness has 19 arcs and 19 underlying edges. In particular, the two uses of its count give residue three and exponent nineteen.",
+      "quantifiers": "For every oriented D on Fin n, the directed arc subtype and the underlying edge set are finite, so their natural cardinalities are the ordinary counts.",
+      "scope_and_credit": "The paper writes the relative bound with the number of underlying edges and Question 5.3 with the number of arcs. The fixed proof uses the same arc-to-edge equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct nonadjacent vertices may have the same image whenever preservation holds. Adjacent vertices must map to distinct vertices because the host is loopless.",
+      "clause": "homomorphism-counts",
+      "conclusion": "Nat.card counts every map satisfying the directed or undirected condition. Both counts agree with hom on printed page 1 and are cast to rationals in the inequality.",
+      "definitions": "The directed subtype requires preservation of arcs. The undirected subtype inside RelativelyAntiSidorenko uses adjacency in the underlying simple graphs of D and G.",
+      "dependencies": "Printed page 1 defines homomorphisms as vertex maps preserving arcs or edges. Target.lean uses directedHomCount and an inline simple-graph map subtype.",
+      "hypotheses": "The source and host carriers are finite in the inequality. The counted functions require only the corresponding adjacency-preservation condition.",
+      "nonvacuity": "For the oriented host G = D, the identity is a valid directed map and a valid underlying map. The counts are therefore substantive for the eligible witnesses.",
+      "quantifiers": "Both counts range over all functions from the witness carrier to the host carrier. The preservation condition quantifies over each ordered pair of source vertices.",
+      "scope_and_credit": "The count convention comes from the paper. The only witness-specific assignment in the cited result is the choice of D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected and empty hosts are included. The witness has vertices, so an empty host admits no maps in either count and gives 0 ≤ 0.",
+      "clause": "relative-anti-sidorenko-bound",
+      "conclusion": "The comparison is directed homomorphism count ≤ (1/2) raised to e(U(D)) times the underlying homomorphism count, the anti-Sidorenko direction in Definition 1.2.",
+      "definitions": "The left side is the directed map count. The right side multiplies the underlying simple-graph map count by the rational number (1/2) raised to the finite underlying-edge count of D.",
+      "dependencies": "Definition 1.2 on printed page 2 is the source of the inequality. Oriented, directedHomCount and inclusive underlying adjacency give its Lean terms.",
+      "hypotheses": "The host conditions are finiteness and orientation. Connectedness and the residue condition remain conditions on the witness D.",
+      "nonvacuity": "There are hosts with actual maps, such as D itself. The pinned theorem gives the bound for those hosts along with every other finite oriented host.",
+      "quantifiers": "After D is chosen, the definition ranges over every finite carrier V and every Digraph G on V satisfying Oriented G, with arbitrary finite order.",
+      "scope_and_credit": "The definition and question are credited to the four paper authors. TrureTuring supplies the affirmative proof for the full finite-host quantifier, including oriented hosts of noncomplete graphs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "553053ce07a560e7263eed72c2907bdf9ee8e9fc92aaee59c452040be5267b45",
+  "repository": "lean4human/L4H-20261209-133348-3AB3-BitontiHoganNoelTsarevQuestion53",
+  "reviewer_operation": "site-review-q6fnFrxMbNjsW6oskmPVH5n8F8ZgUJUrzZJYmWBvhMI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 25 asks a single existential question with connectedness, orientation, and an arc count congruent to 3 modulo 4. The frozen README unfolds its relative anti-Sidorenko condition using Definition 1.2 on page 2 and the graph and homomorphism conventions on page 1. The five anchored clauses together cover the finite witness, orientation, arc and edge counts, both homomorphism counts, and the upper bound for every finite oriented host. Problems 5.1 and 5.2 are separate questions in §5.",
+  "source_digest": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed",
+  "target_id": "proposition"
+}
