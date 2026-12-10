@@ -34,11 +34,11 @@
         "locator": "arXiv:2611.23222v1, §5, Question 5.3 (printed p. 25), with the oriented graph and homomorphism definitions on p. 1 and Definition 1.2 on p. 2.",
         "path": "README.md",
         "prior_credit": "Bitonti, Hogan, Noel and Tsarev pose the question in §5, where they obtain connected examples in the other residue classes from Theorem 1.7. The TrureTuring contributors give an affirmative formal answer in RelativeAntiSidorenkoArcCount.question_5_3, using a pattern with 13 vertices and 19 arcs.",
-        "revision": "26b777b209afdf51e0ce4947caf2c000baf277b8",
-        "sha256": "82cd40f5cf8624f71d6b5142ff3e9dde74e28b093e4dd8abd04d608372f518ed"
+        "revision": "00c0f36e0ef256146bcc7cecc4810e0de01c4eb0",
+        "sha256": "94d3287bb6ddc6e7d41266459f08a0ef91744fd1b75552354508bf85991329ff"
       },
       "state": "preparing",
-      "target_digest": "d46c245753562369451bed38f22e3f3ba7638771d0a00d8dba248d10ac253c19"
+      "target_digest": "95c3e7d186b72de4560b46d47b16c10352831318d025ed561b4e22413b8dc3ee"
     }
   }
 }
