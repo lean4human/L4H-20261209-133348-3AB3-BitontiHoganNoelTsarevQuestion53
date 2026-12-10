@@ -30,4 +30,4 @@ def wishpool_target_prop : Prop :=
     BitontiHoganNoelTsarevQuestion53.Oriented D ∧
     D.toSimpleGraphInclusive.Connected ∧
     BitontiHoganNoelTsarevQuestion53.arcCount D % 4 = 3 ∧
-    BitontiHoganNoelTsarevQuestion53.RelativelyAntiSidorenko D
+    BitontiHoganNoelTsarevQuestion53.RelativelyAntiSidorenko.{0} D
