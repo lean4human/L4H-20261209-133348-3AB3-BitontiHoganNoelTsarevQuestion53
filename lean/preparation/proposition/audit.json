@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A pattern with empty or edgeless underlying graph fails the required arc residue, and the target allows all finite orders.",
+      "clause": "finite-connected-witness",
+      "conclusion": "The conjunction with the relative bound states an affirmative answer to the original existence question.",
+      "definitions": "Fin n labels an arbitrary finite vertex set, and inclusive simple adjacency joins distinct vertices when either arc direction is present.",
+      "dependencies": "The statement uses Mathlib digraphs and simple graph connectedness, with finite labels preserving both graph structures.",
+      "hypotheses": "The pattern is oriented and connected after forgetting arc directions. The residue is imposed on its directed arc count.",
+      "nonvacuity": "The residue makes the witness nonempty. The fixed theorem gives a connected example with thirteen vertices and nineteen arcs.",
+      "quantifiers": "Lean existentially chooses the natural number of vertices and then the graph. The same graph is used for every host.",
+      "scope_and_credit": "The existence question is attributed to Bitonti, Hogan, Noel and Tsarev on page 25. The pinned Trureturing theorem establishes it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal condition also allows empty graphs and missing edges, since no arc is required by orientation alone.",
+      "clause": "oriented-graph",
+      "conclusion": "This condition gives exactly the loopless orientations of simple graphs used in the paper.",
+      "definitions": "An arc in one direction implies the absence of the reversed arc. Taking the vertices equal also prohibits a loop.",
+      "dependencies": "Only the Digraph adjacency predicate is used in the definition, so neither vertex orders nor decidability choices affect it.",
+      "hypotheses": "The witness satisfies this condition, and the comparison is required for hosts satisfying the same condition.",
+      "nonvacuity": "An oriented graph containing a single one-way arc demonstrates that the definition permits present edges.",
+      "quantifiers": "The asymmetry condition quantifies over every ordered pair of vertices of the graph to which it is applied.",
+      "scope_and_credit": "This is the terminology of printed page 1 and applies to both graphs in the authors’ Question 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an edgeless oriented graph the two cardinalities both vanish. Such a graph cannot satisfy the witness residue.",
+      "clause": "arc-and-underlying-edge-count",
+      "conclusion": "The manuscript exponent from the arc count gives the same factor as the underlying pattern edge exponent used in Lean and in Definition 1.2.",
+      "definitions": "Forgetting the direction sends an arc to an underlying edge. Orientation makes the map one-to-one and inclusive simple adjacency makes it onto.",
+      "dependencies": "Natural cardinality counts the adjacency subtype, while the underlying edge set uses unordered pairs of distinct vertices.",
+      "hypotheses": "The witness orientation excludes opposite arcs and loops, giving exactly one directed arc above each underlying edge.",
+      "nonvacuity": "The congruence compares the actual cardinality of the directed arc subtype, and the fixed witness has nineteen such pairs.",
+      "quantifiers": "The arc count ranges over all ordered adjacent pairs of the chosen graph, with no additional quantifier over orientations.",
+      "scope_and_credit": "The arc residue comes from Question 5.3, and the factor based on underlying edges comes from Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonadjacent vertices can have equal images when adjacency preservation permits it. A map cannot collapse an edge into a loop in an oriented host.",
+      "clause": "homomorphism-counts",
+      "conclusion": "The two natural cardinalities are exactly the directed and undirected counts on the left and right of the paper’s inequality.",
+      "definitions": "Directed maps preserve arcs in their given direction. The right-hand count in the bound preserves the edges of the two underlying simple graphs.",
+      "dependencies": "Both domain and codomain are finite in the target application, so the map subtypes have finite natural cardinalities.",
+      "hypotheses": "The orientation predicates specify the graph class, while map membership requires only preservation of the relevant adjacency relation.",
+      "nonvacuity": "Using the valid pattern itself as the host makes the identity map a member of both adjacency-preserving map subtypes.",
+      "quantifiers": "Each count ranges over every vertex map between the indicated carriers and tests preservation for every pair of source vertices.",
+      "scope_and_credit": "The paper defines the directed count and its undirected analogue on printed page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and disconnected hosts are included. In the empty case the nonempty witness admits no maps in either count.",
+      "clause": "all-finite-oriented-hosts",
+      "conclusion": "Transporting the host adjacency along a bijection preserves both map counts by postcomposition and preserves host orientation.",
+      "definitions": "The target applies the definition at Type zero. Every finite carrier can be relabelled onto a finite ordinal at that level.",
+      "dependencies": "The universe specialization is in the target application of the relative predicate. The comparison needs only finite relabelling and adjacency preservation.",
+      "hypotheses": "Finiteness and orientation suffice for the host. Connectedness is a conjunct on the witness alone.",
+      "nonvacuity": "The class also includes nonempty hosts such as the pattern itself, where the counts include the identity map.",
+      "quantifiers": "After the witness is chosen, the bound is universal over every finite host carrier and every oriented adjacency on that carrier.",
+      "scope_and_credit": "Definition 1.2 quantifies over every oriented host, and Question 5.3 uses that property on its witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor is positive even when the undirected count is zero. The count formulation covers empty hosts without dividing by a vertex count.",
+      "clause": "relative-anti-sidorenko-upper-bound",
+      "conclusion": "The directed count is at most the scaled undirected count, exactly the relative anti-Sidorenko direction of Definition 1.2.",
+      "definitions": "The rational factor is one half to the number of underlying pattern edges, which is equivalent to two to the negative arc count under orientation.",
+      "dependencies": "The target coerces finite counts to rationals to retain the exact power of one half and uses underlying simple graph adjacency and edge cardinality.",
+      "hypotheses": "Both adjacency-preserving map counts use the same pair of vertex sets, while the underlying graphs forget only arc directions.",
+      "nonvacuity": "At the witness as host both counts are positive. The positive scale gives a substantive upper bound in this case.",
+      "quantifiers": "The bound holds for each finite oriented host using the same existentially selected pattern.",
+      "scope_and_credit": "The upper bound comes from Definition 1.2 on page 2. The preprint’s Question 5.3 asks for an oriented graph with this property and the stated residue.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "077c5e91bbdf5e22916fd5c68a814492a69ec70a275a6a18814ba7effd6ecb80",
+  "repository": "lean4human/L4H-20261209-133348-3AB3-BitontiHoganNoelTsarevQuestion53",
+  "reviewer_operation": "site-review-55Iy3JQmec1rwtZd61eDc2anESs2yNamYVobqPk9uh4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the single existential question on printed page 25 together with the oriented-graph and homomorphism definitions on page 1 and the full universal inequality in Definition 1.2 on page 2. They account for the finite pattern, pattern orientation, underlying connectedness, arc residue, every finite oriented host, both map counts, the underlying pattern edge exponent and the upper-bound direction. The explicit host universe level preserves every finite isomorphism type by relabelling. The separately posed classification problems have their own source coordinates.",
+  "source_digest": "94d3287bb6ddc6e7d41266459f08a0ef91744fd1b75552354508bf85991329ff",
+  "target_id": "proposition"
+}
