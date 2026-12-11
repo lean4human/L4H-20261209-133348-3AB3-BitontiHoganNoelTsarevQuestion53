@@ -24,6 +24,30 @@
           "value": "该题检验相对反 Sidorenko 定向树的弧数同余限制是否也适用于所有连通定向图。"
         }
       },
+      "review": {
+        "boundary_cases": "The graph orientation condition excludes loops and opposite arcs. Empty, edgeless and disconnected hosts are covered. The residue condition excludes an empty or edgeless pattern, and homomorphisms may identify nonadjacent vertices.",
+        "correspondence": {
+          "conclusion": "For one such witness and every eligible host, the directed homomorphism count is at most the underlying simple graph homomorphism count multiplied by one half to the power of the underlying pattern edge count.",
+          "correspondence": "Both the pattern and any finite host can be transported along a bijection to a finite ordinal. Such transport preserves adjacency, connectedness, arc and edge counts, and both homomorphism counts. Rational comparison expresses the same exact inequality of finite counts.",
+          "definitions": "Asymmetry encodes looplessness and unique arc direction, inclusive simple adjacency forgets directions, and map subtype cardinalities count all adjacency-preserving maps. Underlying edges and arcs of the oriented witness correspond bijectively.",
+          "hypotheses": "The finite witness is oriented and its underlying graph is connected, with arc count three modulo four. Every finite oriented graph is eligible as a host.",
+          "reviewer": "site-review-55Iy3JQmec1rwtZd61eDc2anESs2yNamYVobqPk9uh4",
+          "scope": "Question 5.3 asks a single existence question. Problems 5.1 and 5.2 are independently posed classification questions. The cited tree congruence motivates the unrestricted question about connected oriented graphs.",
+          "source_statement": "Question 5.3 on printed page 25 asks for a connected relatively anti-Sidorenko oriented graph with arc count three modulo four, using the definitions on printed pages 1 and 2."
+        },
+        "dependencies": "The source comparison uses printed pages 1, 2 and 25, the frozen manuscript and Mathlib graph and cardinality definitions. The separately supplied proof bridge references the fixed Trureturing theorem for this exact proposition.",
+        "domains": "The witness ranges over every finite vertex set via Fin n. Every finite oriented host can be relabelled onto Fin k in Type zero, and counts and orientations transfer by the relabelling equivalence.",
+        "evidence": {
+          "audit_sha256": "9cb761f2adb32b8f649de9032aa4816bfaf3d49256e2c5793090c1d1458ba242",
+          "owner_pull_request": 2,
+          "proposal_sha256": "077c5e91bbdf5e22916fd5c68a814492a69ec70a275a6a18814ba7effd6ecb80"
+        },
+        "nonvacuity": "The archived Trureturing theorem supplies a thirteen-vertex witness with nineteen arcs. The identity map gives a positive directed count and a positive undirected count when any valid pattern is used as its own host.",
+        "preparer": "site-publication-00c0f36e0ef256146bcc7cecc4810e0de01c4eb0",
+        "reviewer": "site-review-55Iy3JQmec1rwtZd61eDc2anESs2yNamYVobqPk9uh4",
+        "source_sha256": "94d3287bb6ddc6e7d41266459f08a0ef91744fd1b75552354508bf85991329ff",
+        "target_digest": "95c3e7d186b72de4560b46d47b16c10352831318d025ed561b4e22413b8dc3ee"
+      },
       "source": {
         "authors": [
           "Veronica Bitonti",
@@ -37,7 +61,7 @@
         "revision": "00c0f36e0ef256146bcc7cecc4810e0de01c4eb0",
         "sha256": "94d3287bb6ddc6e7d41266459f08a0ef91744fd1b75552354508bf85991329ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "95c3e7d186b72de4560b46d47b16c10352831318d025ed561b4e22413b8dc3ee"
     }
   }
